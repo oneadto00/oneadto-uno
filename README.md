@@ -15,8 +15,8 @@
 
 | 路由 | 页面内容 |
 | :--- | :--- |
-| `/` | **卡带主机桌面**：包含红白主机与五张可自由拖放的立体黄卡（`01 OrbitSpace`、`02 Anvil`、`03 Dropdrop`、`04 LAB`、`05 About`），支持磁吸插槽启动动画与双击快启。 |
-| `/projects` & `/projects/[slug]` | **工程作品目录与详情页**：展示 [OrbitSpace](https://github.com/oneadto00/OrbitSpace)、[Anvil](https://github.com/oneadto00/Anvil)、[Dropdrop](https://github.com/oneadto00/Dropdrop) 三个自研项目，内嵌轻量原生交互演示、滚动进度刻度尺、核心设计说明与仓库链接。 |
+| `/` | **卡带主机桌面**：包含红白主机与五张可自由拖放的立体黄卡（`01 OrbitSpace`、`02 Kova`、`03 Dropdrop`、`04 LAB`、`05 About`），支持磁吸插槽启动动画与双击快启。 |
+| `/projects` & `/projects/[slug]` | **工程作品目录与详情页**：展示 [OrbitSpace](https://github.com/oneadto00/OrbitSpace)、[Kova](https://github.com/oneadto00/Kova)、[Dropdrop](https://github.com/oneadto00/Dropdrop) 三个自研项目，内嵌轻量原生交互演示、滚动进度刻度尺、核心设计说明与仓库链接。 |
 | `/profile` | **终端关于页**：以个人标识为中心的多层漂浮终端星云布局，支持字符乱码解码交互、视差动效与移动端等比适配。 |
 | `/lab` | **3D 暗室工作台与互动电脑**：按需加载 Three.js 场景（含可开关屏幕挂灯与工作台建模），点击显示器可聚焦至 3D 投影 `Oneadto OS` 桌面，内置 `GAME.EXE`（16-bit 像素 Roguelike 小游戏《红号大冒险》）、`GitHub`、`Mail`（读取公开联系配置）与 `NOTE.TXT`。 |
 

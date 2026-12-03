@@ -10,7 +10,7 @@ export interface ProjectHighlight {
 }
 
 export interface ProjectItem {
-  slug: 'orbitspace' | 'anvil' | 'dropdrop';
+  slug: 'orbitspace' | 'kova' | 'dropdrop';
   index: string;
   categoryLabel: string;
   commitHash: string;
@@ -83,53 +83,53 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    slug: 'anvil',
+    slug: 'kova',
     index: '02',
-    categoryLabel: '环境编排',
-    commitHash: '7e2b80d',
-    name: 'Anvil',
-    subtitle: 'Rust 本地开发环境编排器',
+    categoryLabel: '控制平面',
+    commitHash: 'ea02078',
+    name: 'Kova',
+    subtitle: '本地工程辅助控制平面与微内核',
     accent: '#22d3ee',
-    role: '全量设计实现（CLI + TUI）',
-    formFactor: '单二进制工具 + 60 帧终端工作台',
+    role: '微内核 · 桌面端 · CLI · MCP',
+    formFactor: '常驻守护进程 + Tauri 2 桌面端 / CLI / MCP',
     license: 'Apache-2.0',
-    repoDisplay: 'github.com/oneadto00/Anvil',
-    repoUrl: 'https://github.com/oneadto00/Anvil',
-    stack: ['Rust', 'Tokio', 'Ratatui', 'Bollard', 'Serde YAML', 'Argon2id', 'AES-256-GCM'],
-    shortTags: ['6 层 Crate', 'Actor 调度', '60 帧终端', '零孤儿进程'],
+    repoDisplay: 'github.com/oneadto00/Kova',
+    repoUrl: 'https://github.com/oneadto00/Kova',
+    stack: ['Rust', 'Tokio', 'Tauri 2', 'React 19', 'TypeScript', 'QuickJS', 'SQLite WAL', 'MCP', 'xterm.js'],
+    shortTags: ['一核三端', '零领域内核', '安全门控', '动态 MCP'],
     homePitch:
-      '本地开发常要同时开数据库容器和好几个前后端进程，窗口切来切去，退出还常留孤儿进程。Anvil 用一份 YAML 统一管进程和 Docker，端口冲突可以直接在终端里反查强杀并重试。',
+      '写代码之外总要来回切窗口：管服务、看报错、开终端，还得防 AI 越权改数据。Kova 用常驻微内核配合桌面端、CLI 与 MCP 统一接管，所有具体领域能力按标准模块协议平等接入。',
     overview:
-      '一个 Rust 写的单二进制本地开发编排工具。把宿主机原生进程和 Docker 容器放进同一张依赖图里按波次拉起，告别手写 sleep 等数据库。',
+      '面向软件开发、数据科学、网络与云的本地常驻零领域逻辑微内核与工程辅助控制平面。采用「一核三端」与 6-Crate 依赖防火墙架构，专注自动化、管理与检修，绝不内置源码编辑器。',
     metrics: [
-      { label: '代码结构', value: '6 个 Crate 分层拆开核心、系统调用、密钥和界面' },
-      { label: '状态与渲染', value: '单写者 Actor + watch 无锁快照 + 16ms 日志合批' },
-      { label: '进程清理', value: 'Unix 进程组 + Windows 作业对象，不留孤儿进程' },
-      { label: '敏感配置', value: '系统钥匙串 / AES-256-GCM 加密库 + 内存自动清零' },
+      { label: '一核三端', value: '常驻 kovad 守护进程 + Tauri 2 桌面端 / CLI / MCP 瘦客户端' },
+      { label: '微内核边界', value: '6-Crate 单向依赖防火墙 + 6 大领域无关正交原语' },
+      { label: '模块扩展', value: 'L1 向量模板 / L2 QuickJS / L3 并发 Sidecar + .kovapkg 校验' },
+      { label: '安全门控', value: '四级环境锁 + 一次性防调包审批 + OS 钥匙串内存零化注入' },
     ],
     highlights: [
       {
-        code: '01 · 不卡终端',
-        title: '调度和界面完全解耦',
+        code: '01 · 零领域微内核',
+        title: '6 大正交原语与零特权标准模块生态',
         summary:
-          '状态只由一个 Orchestrator Actor 改写，Ratatui 界面每帧读一份无锁快照；服务吐出来的日志每 16 毫秒合批送进 5,000 行环形缓冲，哪怕某个服务突然疯狂刷屏，终端翻页和搜索依然不卡顿。',
+          '主仓按 6 个 Crate 划清依赖防火墙，内核只做 DAG 执行、持久 PTY 与查询会话、工作区/内容路由、诊断修复、安全门控和三层模块宿主，绝不硬编码 Git、Docker 或数据库驱动；桌面端由契约与 Render IR 动态装配，像 kova-git 等领域能力全部走同一套 kova.module/v1 契约和一致性验收接入。',
       },
       {
-        code: '02 · 退得干净',
-        title: '整棵进程树清理与防误杀',
+        code: '02 · 安全与持久终端',
+        title: '四级环境门控、防调包审批与无损 p10k 终端',
         summary:
-          'macOS/Linux 用独立进程组先发 SIGTERM 再兜底 SIGKILL，Windows 挂进 Job Object 随关闭自动清场；运行锁里记了进程启动时间戳，重启自检先核对指纹再回收，防止系统复用 PID 误杀别的程序。',
+          '连接与受控操作按本地/开发/预发/生产四级隔离，预发与生产默认锁定只读；高危审批采用一次性消费并绑定规范化入参摘要防调包，外部 MCP Agent 永远零自批权。终端由 kovad 维护带样式的权威 VT 网格快照，零侵入兼容 OMZ / Powerlevel10k，关窗重开不中断也不花屏。',
       },
       {
-        code: '03 · 探针与密钥',
-        title: '四类就绪检测与一键端口救援',
+        code: '03 · 检修与动态 MCP',
+        title: 'R1/R2/R3 三层修复交棒与懒发现元工具',
         summary:
-          '下游服务自动等上游过 TCP、HTTP、日志正则或容器健康检查再起；端口被占时自动查出占用进程和命令，弹窗按 k 直接清掉并重试；配置里只写密钥占位符，注入内存后全程脱敏，日志和崩溃文件里只出现 [REDACTED]。',
+          '服务、测试巡检、终端命令块与查询报错统一进诊断总线指纹去重，按受门控修复、确定性工具代跑与 IDE/AI 上下文交棒分层处理；MCP 适配器只暴露 6 个核心元工具外加 kova_tools_search / invoke 懒发现路由，带字节预算与全链路 [REDACTED] 密钥脱敏。',
       },
     ],
     boundaries: [
-      '除了默认交互终端，也带前台纯日志（--no-tui）和后台分离（--detach）两种跑法。',
-      '挂了 Panic 终端恢复钩子，程序就算意外崩了也会把终端还原正常，并顺手把崩溃现场存盘。',
+      '绝不内置源码或文档编辑器：文件预览与历史 Diff 严格只读且不污染工作树，合法写盘仅限受管产物目录、经审批的外部工具链修复及显式 VCS 变更。',
+      '主仓纯净零预置领域模块，需按需安装 .kovapkg 扩展（如 kova-git）；L3 Sidecar 的 OS 级内核沙盒（Seatbelt / Landlock）与内核级 SSH 隧道仍在规划中，审批界面会如实标注权限强制等级。',
     ],
   },
   {

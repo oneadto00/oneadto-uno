@@ -1,6 +1,6 @@
 ---
 interface Props {
-  slug: 'orbitspace' | 'anvil' | 'dropdrop';
+  slug: 'orbitspace' | 'kova' | 'dropdrop';
   accent: string;
 }
 
@@ -72,52 +72,56 @@ const { slug, accent } = Astro.props;
   }
 
   {
-    slug === 'anvil' && (
+    slug === 'kova' && (
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line-subtle)]">
-          <span class="text-[#22d3ee]">[实时交互切片 · 60 帧终端拓扑编排]</span>
+          <span class="text-[#22d3ee]">[实时交互切片 · kovad 微内核与安全门控]</span>
           <div class="flex items-center gap-3">
-            <button id="anvil-run-btn" type="button" class="vcr-link text-[11.5px] text-[#22d3ee]">
-              [模拟波次启动]
+            <button id="kova-boot-btn" type="button" class="vcr-link text-[11.5px] text-[#22d3ee]">
+              [模拟模块装配]
             </button>
-            <button id="anvil-conflict-btn" type="button" class="vcr-link text-[11.5px] text-[#facc15]">
-              [模拟端口冲突]
+            <button id="kova-gate-btn" type="button" class="vcr-link text-[11.5px] text-[#facc15]">
+              [模拟 MCP 越权]
             </button>
           </div>
         </div>
 
         <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="p-3 rounded bg-[#0c0d0c] border border-[var(--line-subtle)] space-y-2">
-            <div class="text-[11px] text-[var(--ink-dim)]">服务依赖拓扑（波次调度）</div>
-            <div class="flex items-center justify-between" data-anvil-svc="postgres">
-              <span>├─ 数据库容器 :5432</span>
-              <span class="anvil-badge text-[#4ade80]">[就绪运行]</span>
+            <div class="text-[11px] text-[var(--ink-dim)]">一核三端 · 运行态与契约状态</div>
+            <div class="flex items-center justify-between" data-kova-node="kovad">
+              <span>├─ kovad 微内核（6 原语）</span>
+              <span class="kova-badge text-[#4ade80]">[常驻就绪]</span>
             </div>
-            <div class="flex items-center justify-between" data-anvil-svc="api">
-              <span>├─ 核心网关 :8080</span>
-              <span class="anvil-badge text-[#4ade80]">[就绪运行]</span>
+            <div class="flex items-center justify-between" data-kova-node="module">
+              <span>├─ kova-git（L2 · .kovapkg）</span>
+              <span class="kova-badge text-[#4ade80]">[契约已挂载]</span>
             </div>
-            <div class="flex items-center justify-between" data-anvil-svc="web">
-              <span>└─ 前端工作台 :3000</span>
-              <span class="anvil-badge text-[#4ade80]">[就绪运行]</span>
+            <div class="flex items-center justify-between" data-kova-node="gate">
+              <span>├─ SafetyGate（prod 连接）</span>
+              <span class="kova-badge text-[#22d3ee]">[只读锁定]</span>
+            </div>
+            <div class="flex items-center justify-between" data-kova-node="mcp">
+              <span>└─ kova-mcp（6+2 懒发现）</span>
+              <span class="kova-badge text-[#4ade80]">[受控路由]</span>
             </div>
           </div>
 
           <div class="p-3 rounded bg-[#0c0d0c] border border-[var(--line-subtle)]">
             <div class="flex items-center justify-between text-[11px] text-[var(--ink-dim)] mb-1.5">
-              <span>日志流（16ms 批聚合）</span>
-              <button id="anvil-kill-btn" type="button" class="hidden vcr-link text-[11px] text-[#ff4d3d]">
-                [一键释放并重试]
+              <span>事件总线与审计流（seq 序列）</span>
+              <button id="kova-deny-btn" type="button" class="hidden vcr-link text-[11px] text-[#ff4d3d]">
+                [桌面端拒绝并归档]
               </button>
             </div>
             <div
-              id="anvil-log"
-              class="space-y-1 text-[11.5px] leading-[1.58] text-[#d6d3ca] min-h-[78px]"
+              id="kova-log"
+              class="space-y-1 text-[11.5px] leading-[1.58] text-[#d6d3ca] min-h-[84px]"
               style="font-family: var(--font-sans);"
             >
-              <div>[数据库] 5432 端口 TCP 就绪探针通过（14ms）</div>
-              <div>[核心网关] 密钥已零明文注入内存，日志自动脱敏为 [已隐藏]</div>
-              <div>[前端工作台] 命中日志正则，全量波次启动完成</div>
+              <div>[seq #12] kovad 守护进程就绪，完成 2.x 特性协商（桌面端 / CLI / MCP）</div>
+              <div>[seq #13] kova-git 通过 SHA-256 与一致性验收，按契约挂载 VCS 工作面</div>
+              <div>[seq #14] Vault 凭据零明文内存注入，日志与 MCP 响应自动脱敏为 [REDACTED]</div>
             </div>
           </div>
         </div>
@@ -238,11 +242,11 @@ const { slug, accent } = Astro.props;
       });
     }
 
-    if (slug === 'anvil') {
-      const logEl = document.getElementById('anvil-log');
-      const killBtn = document.getElementById('anvil-kill-btn');
-      const setSvc = (name: string, text: string, color: string) => {
-        const badge = box.querySelector<HTMLElement>(`[data-anvil-svc="${name}"] .anvil-badge`);
+    if (slug === 'kova') {
+      const logEl = document.getElementById('kova-log');
+      const denyBtn = document.getElementById('kova-deny-btn');
+      const setNode = (name: string, text: string, color: string) => {
+        const badge = box.querySelector<HTMLElement>(`[data-kova-node="${name}"] .kova-badge`);
         if (badge) {
           badge.textContent = text;
           badge.style.color = color;
@@ -253,69 +257,78 @@ const { slug, accent } = Astro.props;
         logEl.innerHTML = lines.map((l) => `<div>${l}</div>`).join('');
       };
 
-      const runUp = () => {
+      const runAssemble = () => {
         playSound('action');
         timers.forEach((t) => window.clearTimeout(t));
-        killBtn?.classList.add('hidden');
-        setSvc('postgres', '[端口探测中]', '#22d3ee');
-        setSvc('api', '[等待上游]', '#facc15');
-        setSvc('web', '[等待上游]', '#facc15');
-        setLogs(['[调度器] 波次 0：正在拉起数据库容器...']);
+        denyBtn?.classList.add('hidden');
+        setNode('kovad', '[握手协商中]', '#22d3ee');
+        setNode('module', '[校验 SHA-256]', '#facc15');
+        setNode('gate', '[初始化门控]', '#facc15');
+        setNode('mcp', '[等待注册]', '#facc15');
+        setLogs(['[seq #21] kovad 原子自启完成，开始按 kova.module/v1 校验 kova-git.kovapkg...']);
 
         timers.push(
           window.setTimeout(() => {
             playSound('hover');
-            setSvc('postgres', '[就绪运行]', '#4ade80');
-            setSvc('api', '[接口探测中]', '#22d3ee');
+            setNode('kovad', '[常驻就绪]', '#4ade80');
+            setNode('module', '[L2 沙盒装配]', '#22d3ee');
             setLogs([
-              '[数据库] 5432 端口 TCP 探针通过（12ms）',
-              '[核心网关] 密钥已安全注入子进程内存，日志自动脱敏为 [已隐藏]',
+              '[seq #22] checksums.sha256 与 TOFU 指纹校验通过，初始化 QuickJS 受限宿主',
+              '[seq #23] 内核自动按能力白名单授予权限，并恢复 SQLite 项目 DNA 缓存',
             ]);
           }, 550)
         );
         timers.push(
           window.setTimeout(() => {
             playSound('hover');
-            setSvc('api', '[就绪运行]', '#4ade80');
-            setSvc('web', '[日志探测中]', '#22d3ee');
+            setNode('module', '[契约已挂载]', '#4ade80');
+            setNode('gate', '[只读锁定]', '#22d3ee');
+            setNode('mcp', '[同步懒发现]', '#22d3ee');
             setLogs([
-              '[数据库] 5432 端口 TCP 探针通过（12ms）',
-              '[核心网关] 健康检查接口返回 200 OK',
-              '[前端工作台] 等待服务启动日志正则匹配...',
+              '[seq #23] 桌面端按 kova.contract/vcs 动态渲染 2D 拓扑工作面，零模块硬编码',
+              '[seq #24] SafetyGate 已为 prod 连接启用引擎级只读保护与脱敏过滤器',
+              '[seq #25] kova-mcp 正在通过 listChanged 事件同步懒发现工具索引...',
             ]);
           }, 1150)
         );
         timers.push(
           window.setTimeout(() => {
             playSound('confirm');
-            setSvc('web', '[就绪运行]', '#4ade80');
+            setNode('mcp', '[受控路由]', '#4ade80');
             setLogs([
-              '[核心网关] 健康检查接口返回 200 OK',
-              '[前端工作台] 命中就绪正则，全部 3 项服务进入运行态',
-              '[系统容灾] 进程组时间戳指纹已落盘，防孤儿进程保护已开启',
+              '[seq #25] kova_tools_search / invoke 已注册模块工具并绑定字节预算上限',
+              '[seq #26] PTY 权威 VT 网格快照就绪，OMZ / Powerlevel10k 零侵入兼容开启',
+              '[kovad] 一核三端全链路就绪，所有原语保持零领域硬编码状态',
             ]);
           }, 1700)
         );
       };
 
-      document.getElementById('anvil-run-btn')?.addEventListener('click', runUp);
-      document.getElementById('anvil-conflict-btn')?.addEventListener('click', () => {
+      document.getElementById('kova-boot-btn')?.addEventListener('click', runAssemble);
+      document.getElementById('kova-gate-btn')?.addEventListener('click', () => {
         playSound('alert');
         timers.forEach((t) => window.clearTimeout(t));
-        setSvc('postgres', '[就绪运行]', '#4ade80');
-        setSvc('api', '[端口冲突]', '#ff4d3d');
-        setSvc('web', '[等待上游]', '#facc15');
-        killBtn?.classList.remove('hidden');
+        setNode('kovad', '[常驻就绪]', '#4ade80');
+        setNode('module', '[契约已挂载]', '#4ade80');
+        setNode('gate', '[拦截 · 待审批]', '#ff4d3d');
+        setNode('mcp', '[零自批阻断]', '#facc15');
+        denyBtn?.classList.remove('hidden');
         setLogs([
-          '[系统预检] 端口 8080 绑定失败，触发两阶段占用反查',
-          '[占用详情] 外部进程 PID 48219（残留旧服务进程）',
-          '[交互救援] 点击上方「一键释放并重试」终止占用并恢复调度',
+          '[SafetyGate] 拦截外部 mcp-agent 对 prod 连接发起的写操作（触发只读锁定）',
+          '[防调包摘要] 已签发一次性 approval_id 并绑定规范化入参 intent_digest，严禁自批',
+          '[可信裁决] 点击上方「桌面端拒绝并归档」模拟人工驳回并写入不可抵赖审计日志',
         ]);
       });
-      killBtn?.addEventListener('click', () => {
-        playSound('action');
-        setLogs(['[系统容灾] 已向 PID 48219 发送终止信号，正在重新启动核心网关...']);
-        timers.push(window.setTimeout(runUp, 420));
+      denyBtn?.addEventListener('click', () => {
+        playSound('confirm');
+        denyBtn.classList.add('hidden');
+        setNode('gate', '[只读锁定]', '#22d3ee');
+        setNode('mcp', '[受控路由]', '#4ade80');
+        setLogs([
+          '[审计归档] 桌面端已拒绝越权请求，approval_id 置为 Consumed 防重放',
+          '[SafetyGate] prod 连接维持引擎级只读锁，全链路凭据自动脱敏为 [REDACTED]',
+          '[kovad] 事件流恢复正常，点击「模拟模块装配」可重新演练启动流程',
+        ]);
       });
     }
 

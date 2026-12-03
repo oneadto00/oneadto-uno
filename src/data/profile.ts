@@ -14,7 +14,7 @@ export const MANUAL_TABS = [
     tab: '平时做什么',
     heading: '写后端、命令行工具，也做自己顺手的界面',
     paragraphs: [
-      '手头三个项目正好是三个不同方向：OrbitSpace 给小团队处理未提交代码的讨论与文档协同，Anvil 用 Rust 管本地一堆进程和容器，Dropdrop 用来在局域网里省事传文件。',
+      '手头三个项目正好是三个不同方向：OrbitSpace 给小团队处理未提交代码的讨论与文档协同，Kova 用 Rust 微内核做本地工程辅助控制平面与模块宿主，Dropdrop 用来在局域网里省事传文件。',
       '做这些东西没太多宏大计划，大多是因为自己写代码或传文件时踩过坑，干脆自己动手做一个能长期用的版本。',
     ],
   },
@@ -49,7 +49,7 @@ export const SKILL_GROUPS = [
   {
     code: '02',
     category: '前端相关',
-    items: ['Astro', 'React', 'Vue 3', 'Yjs / TipTap', 'SVG / Canvas'],
+    items: ['Astro', 'React', 'Vue 3', 'Tauri 2', 'Yjs / TipTap', 'SVG / Canvas'],
   },
   {
     code: '03',
@@ -59,6 +59,6 @@ export const SKILL_GROUPS = [
   {
     code: '04',
     category: '协议与工程',
-    items: ['WebSocket', 'OAuth 设备流', 'AES-GCM', 'Docker', 'Playwright'],
+    items: ['WebSocket', 'MCP', 'OAuth 设备流', 'AES-GCM', 'Playwright'],
   },
 ];
